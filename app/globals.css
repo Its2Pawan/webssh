@@ -835,3 +835,268 @@ body {
     padding: 12px 8px;
   }
 }
+
+/* ---------- terminal toolbar + external keys bar ----------
+   Toolbar sits above the terminal surface (font size, fullscreen,
+   resize/clear actions). The keys bar is the row of Esc / Tab / Ctrl /
+   arrows and friends that phone keyboards don't have. Both reuse the
+   console palette; nothing here overrides earlier rules. */
+
+.ws-term-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* logical clusters inside the toolbar, e.g. font size vs. actions */
+.ws-term-toolbar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ws-term-toolbar__group + .ws-term-toolbar__group {
+  border-left: 1px solid var(--line-soft);
+  padding-left: 10px;
+}
+
+.ws-term-toolbar__label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* push trailing actions (fullscreen, clear) to the far end */
+.ws-term-toolbar__spacer {
+  flex: 1 1 auto;
+  min-width: 8px;
+}
+
+.ws-term-toolbar__value {
+  min-width: 3ch;
+  text-align: center;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* plain buttons dropped straight into the toolbar get the same
+   treatment as key buttons, so markup doesn't need both classes */
+.ws-term-toolbar button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: #1b2835;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease, border-color 120ms ease,
+    color 120ms ease;
+}
+
+.ws-term-toolbar button:hover:not(:disabled) {
+  border-color: #2e4152;
+  color: var(--accent);
+}
+
+.ws-term-toolbar button:active:not(:disabled) {
+  background: #243444;
+}
+
+.ws-term-toolbar button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* the keys bar: one row, scrolls sideways instead of wrapping,
+   because wrapping keys under the terminal eats half a phone screen */
+.ws-keys-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding: 8px;
+  margin-top: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.ws-keys-bar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.ws-keys-bar::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.ws-keys-bar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* thin divider between key clusters (Esc/Tab | Ctrl/Alt | arrows) */
+.ws-keys-bar__sep {
+  flex: none;
+  width: 1px;
+  align-self: stretch;
+  margin: 4px 2px;
+  background: var(--line-soft);
+}
+
+.ws-key-btn {
+  appearance: none;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: #1b2835;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease, border-color 120ms ease,
+    color 120ms ease, box-shadow 120ms ease;
+}
+
+.ws-key-btn:hover:not(:disabled) {
+  border-color: #2e4152;
+  color: var(--accent);
+}
+
+.ws-key-btn:active:not(:disabled) {
+  background: #243444;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ws-key-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* wider keys (Space, Enter, Ctrl) shouldn't squeeze to arrow-key width */
+.ws-key-btn--wide {
+  min-width: 72px;
+  padding-inline: 18px;
+}
+
+/* sticky modifier that's currently armed, e.g. Ctrl waiting for the
+   next key. Amber fill so it's obvious at a glance on a small screen;
+   covers class, aria-pressed and data-attribute ways of marking it. */
+.ws-key-btn.is-active,
+.ws-key-btn--active,
+.ws-key-btn[aria-pressed="true"],
+.ws-key-btn[data-active="true"],
+.ws-term-toolbar button.is-active,
+.ws-term-toolbar button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 rgb(28 19 5 / 0.35),
+    0 0 0 3px rgb(245 181 68 / 0.18);
+}
+
+.ws-key-btn.is-active:hover:not(:disabled),
+.ws-key-btn--active:hover:not(:disabled),
+.ws-key-btn[aria-pressed="true"]:hover:not(:disabled),
+.ws-key-btn[data-active="true"]:hover:not(:disabled),
+.ws-term-toolbar button.is-active:hover:not(:disabled),
+.ws-term-toolbar button[aria-pressed="true"]:hover:not(:disabled) {
+  color: var(--accent-ink);
+  filter: brightness(1.06);
+}
+
+.ws-key-btn:focus-visible,
+.ws-term-toolbar button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* small screens: keep the keys within thumb reach. Sticky to the
+   bottom of the viewport while the terminal scrolls above it, with
+   room for the phone's home-indicator safe area. */
+@media (max-width: 640px) {
+  .ws-keys-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 0;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 20px rgb(0 0 0 / 0.35);
+  }
+
+  .ws-key-btn {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+  }
+
+  .ws-key-btn--wide {
+    min-width: 80px;
+  }
+
+  .ws-term-toolbar {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .ws-term-toolbar button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* divider lines just add noise once groups wrap onto two rows */
+  .ws-term-toolbar__group + .ws-term-toolbar__group {
+    border-left: 0;
+    padding-left: 0;
+  }
+}

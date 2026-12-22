@@ -23,15 +23,31 @@ cleanly on Vercel.
   either a password or a pasted private key (with passphrase if your key
   has one).
 - **Terminal-style console** — an xterm.js surface with command history,
-  so output looks and scrolls like a real terminal.
+  so output looks and scrolls like a real terminal. A toolbar above it
+  lets you change the font size, go fullscreen, and the terminal resizes
+  to fit the window (handy on a phone in landscape). It is still
+  command-per-request underneath — no live PTY — so read the
+  [honest limits](#honest-limits) for what that rules out.
+- **External keys bar** — Esc, Tab, Ctrl, arrows and the other keys a
+  phone keyboard doesn't have, in a row under the terminal that scrolls
+  sideways and sticks to the bottom of small screens. Ctrl is sticky:
+  tap it once, it stays lit, and the next key goes out as the combo.
+  This makes typing commands on mobile far less painful, but it does
+  not turn the console into an interactive session — there is still no
+  PTY on the other end for a keypress to interrupt.
+- **File manager** — browse the server over the same SSH connection
+  (SFTP) without dropping to `ls`. Search within the current folder,
+  sort by name, size or date, select several files at once for bulk
+  actions, preview images inline, change permissions (chmod), and zip
+  a selection up for download. Upload and download still run into the
+  platform size caps described below, so this is for config files and
+  scripts, not backups.
 - **Host fingerprint check** — on connect, the server's SSH host key
   fingerprint is shown to you so you can confirm you are really talking to
   your machine and not something sitting in between.
 - **No server-side credential storage** — there is no database, no account
   system, and no saved connections on the server. Ever. See the
   [security model](#security-model).
-- **Small file upload/download** over the same SSH connection (SFTP),
-  within the platform size caps described below.
 - **Locked-down headers** — strict CSP, framing denied, HSTS, no-referrer,
   and a restrictive Permissions-Policy on every route, pages and API alike.
 

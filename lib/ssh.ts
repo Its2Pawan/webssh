@@ -495,6 +495,9 @@ export const sftpUnlink = (sftp: Sftp, path: string): Promise<void> =>
   sftpCall((cb) => sftp.unlink(path, cb));
 export const sftpRename = (sftp: Sftp, from: string, to: string): Promise<void> =>
   sftpCall((cb) => sftp.rename(from, to, cb));
+/** mode is the numeric permission bits (e.g. 0o755), already validated. */
+export const sftpChmod = (sftp: Sftp, path: string, mode: number): Promise<void> =>
+  sftpCall((cb) => sftp.chmod(path, mode, cb));
 export const sftpRealpath = (sftp: Sftp, path: string): Promise<string> =>
   sftpCall((cb) => sftp.realpath(path, cb));
 
