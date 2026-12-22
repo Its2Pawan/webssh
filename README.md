@@ -110,13 +110,22 @@ This app handles the keys to your server, so the model is kept as small
 and boring as possible:
 
 - **Nothing is stored on the server.** No database, no cookies with
-  credentials, no saved profiles, no logs of your commands or passwords
-  written by this app. Each API request carries what it needs, uses it to
-  open one SSH connection, and forgets it when the request ends.
-- **Credentials live only in your browser tab.** Connection details are
-  kept in `sessionStorage`, which is scoped to the tab and wiped when the
-  tab closes. They are never written to `localStorage`, so they do not
-  survive a browser restart, and disconnecting clears them immediately.
+  credentials, no logs of your commands or passwords written by this app.
+  Each API request carries what it needs, uses it to open one SSH
+  connection, and forgets it when the request ends.
+- **The live session lives only in your browser tab.** Connection details
+  are kept in `sessionStorage`, which is scoped to the tab and wiped when
+  the tab closes; disconnecting clears them immediately.
+- **Saved profiles live on your device only.** If you tick "Save this
+  profile on this device", the name, host, port and username go into this
+  browser's `localStorage` so the form autofills next visit, and a saved
+  profile reconnects in one click. The password is saved only if you also
+  tick that box — and then it is plain text in `localStorage`, readable by
+  anyone who can open this browser profile, so leave it off on shared
+  devices and let your browser's password manager autofill instead (the
+  form uses standard `username` / `current-password` autocomplete).
+  Private keys are never saved. Delete a profile any time from the saved
+  list on the connect screen.
 - **HTTPS only.** Credentials travel from your browser to the API route
   inside the TLS connection, then from the API route to your VPS inside
   the SSH connection. There is no plain-text leg — as long as you only

@@ -3,8 +3,9 @@
  *
  * SessionInput is what the user enters in the connect form and what is sent
  * to the server (POST /api/exec) with every command. It carries credentials,
- * so it must only ever travel over HTTPS and must never be persisted to
- * localStorage / cookies / logs.
+ * so it must only ever travel over HTTPS and must never be logged or stored
+ * server-side. On the device, only a user-saved profile may persist (see
+ * SavedProfile in app/page.tsx); private keys are never saved.
  */
 export interface SessionInput {
   host: string;
