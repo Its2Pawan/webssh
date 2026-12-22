@@ -1,12 +1,1 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "buildCommand": "npm run build",
-  "installCommand": "npm install",
-  "functions": {
-    "app/api/ssh/route.js": {
-      "maxDuration": 60,
-      "memory": 1024
-    }
-  }
-}
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"next build","cleanUrls":false,"devCommand":"next dev","framework":"nextjs","functions":{"app/api/**/route.ts":{"maxDuration":60}},"installCommand":"npm install","trailingSlash":false}

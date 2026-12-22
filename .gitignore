@@ -1,31 +1,54 @@
-# dependencies
-/node_modules
-/.pnp
+# Dependencies
+node_modules/
+.pnp
 .pnp.*
 
-# Next.js
-/.next/
-/out/
+# Next.js build output
+.next/
+out/
 next-env.d.ts
 
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# env files (keep the example)
-.env*.local
-.env
+# Production / misc build output
+build/
+dist/
+coverage/
+*.tsbuildinfo
 
 # Vercel
 .vercel
 
-# typescript
-*.tsbuildinfo
+# Environment files — this app needs no server secrets, but never commit
+# one by accident if you add local overrides.
+.env
+.env.*
+!.env.example
+
+# SSH material must never land in this repo. Keys belong in the browser
+# session (sessionStorage) or on your own machine — nowhere else.
+*.pem
+*.key
+*.ppk
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+id_ecdsa
+id_ecdsa.*
+known_hosts
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
